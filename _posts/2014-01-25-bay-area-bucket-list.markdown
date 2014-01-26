@@ -40,6 +40,8 @@ my bucket list (and possibly my stay) feel free to [file a pull request on githu
 * After Dark at the Exploratorium
 * Design Night at the Autodesk Gallery
 * [Helicopter over SF](http://sfhelicopters.com/)
+* Sky High Sports
+* Skyline Boulevard
 
 ***
 
