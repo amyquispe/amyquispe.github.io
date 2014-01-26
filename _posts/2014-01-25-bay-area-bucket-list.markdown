@@ -41,7 +41,6 @@ my bucket list (and possibly my stay) feel free to [file a pull request on githu
 * Design Night at the Autodesk Gallery
 * [Helicopter over SF](http://sfhelicopters.com/)
 * Sky High Sports
-* Skyline Boulevard
 
 ***
 
@@ -61,7 +60,8 @@ my bucket list (and possibly my stay) feel free to [file a pull request on githu
 * Baker Beach
 * Lombard St.
 * Palace of Fine Arts
-* Golden Gate Park  
+* Golden Gate Park
+* Skyline Boulevard
 
 ***
 
