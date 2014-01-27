@@ -19,6 +19,9 @@ my bucket list (and possibly my stay) feel free to [file a pull request on githu
 * [Bi-rite, Humphrey Slocombe, Mitchell's, Smitten]
 * [any legit taqueria]: Mission Burrito
 * [any legit hipster place]: Fancy brunch  
+* [HRD](http://www.hrdcoffeeshop.com/hrd/home.html) (Asian Fusion)
+* [Umami Burger](http://www.umami.com/all-locations/)
+* Any food place in the Ferry Building
 
 ***
 
