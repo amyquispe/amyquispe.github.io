@@ -15,6 +15,7 @@ my bucket list (and possibly my stay) feel free to [file a pull request on githu
 
 * Burma Superstar: Tea Leaf Salad
 * Richmond/Sunset: Legit Asian Food
+* [New Mongolian BBQ](http://newmongolianbbq.com/)
 * [Bi-rite, Humphrey Slocombe, Mitchell's, Smitten]
 * [any legit taqueria]: Mission Burrito
 * [any legit hipster place]: Fancy brunch  
@@ -27,11 +28,14 @@ my bucket list (and possibly my stay) feel free to [file a pull request on githu
 * Go to Nightlife on Thursdays at Cal Academy
 * Get a blow out at a ritzy hair place in Pac Heights
 * Go rock climbing
+* Bike from SF to Sausalito
 * Picnic at Angel Island
 * Hike Land's End Trail
 * Walk the Golden Gate Bridge
 * Serve the community
 * Kayak in the Bay
+* Four Barrel making coffee at home class
+* Watching fireworks from Alamo Square Park
 * Go Pride partying
 * Dance at Bootie SF
 * Ride the St. Francis Hotel Elevators
@@ -62,6 +66,11 @@ my bucket list (and possibly my stay) feel free to [file a pull request on githu
 * Palace of Fine Arts
 * Golden Gate Park
 * Skyline Boulevard
+* Folsom St Fair
+* ODC SF
+* Circus Center
+* Paxton Gate
+* Farmer's Markets
 
 ***
 
