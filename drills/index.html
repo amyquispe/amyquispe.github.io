@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI tabletop exercises</title>
+<meta name="claude:search" content="Three tabletop incident-response drills for small teams that use AI agents: a clinic's scheduling agent booking wrong appointments, a legal aid office's assistant emailing client files to the wrong people, and a food pantry's ordering agent stuck in a reorder loop. A facilitator picks one, runs a 30-minute clock and reveals timed injects while the team takes roles, ticks off moves and debriefs. Cobalt header, big timer, pink accents. Also called game days or incident simulations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+:root{color-scheme:light dark;--blue:light-dark(#2340d8,#1c30b0);--bg:light-dark(#ffffff,#0c0f1f);--ink:light-dark(#11142b,#eceefa);--soft:light-dark(#4b5170,#a7adc9);--acc:light-dark(#2340d8,#ff9ec2);--line:light-dark(#d4d8e8,#2c3252);--pink:#ff9ec2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,48px)}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.15;font-stretch:112%;font-weight:800;margin:0 0 12px}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;font-weight:700;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff;padding-block:clamp(24px,4.5vw,52px)}
+header :focus-visible{outline-color:var(--pink)}
+.kick{font-size:15px;font-weight:600;margin:0 0 14px;color:var(--pink)}
+.kick .home{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;text-underline-offset:4px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(20px,3vw,32px)}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid #fff;border-radius:999px;font-weight:700;text-decoration:none;color:#fff}
+.tabs a[aria-current="true"]{background:#fff;color:var(--blue)}
+.tabs a:hover{background:rgb(255 255 255/.15)}
+.tabs a[aria-current="true"]:hover{background:#fff}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.02;font-stretch:118%;font-weight:800;letter-spacing:-.015em;margin:0;max-width:17ch}
+.sub{font-size:clamp(17px,1.8vw,20px);max-width:48ch;margin:14px 0 0}
+</style>
+<header>
+  <div class="wrap">
+    <p class="kick"><a class="home" href="../">Amy Quispe</a> · AI tabletop exercises · about 30 minutes each · 3 to 6 people</p>
+    <nav class="tabs" aria-label="Scenarios" id="tabs"></nav>
+    <h1 id="title">The scheduling agent goes off script</h1>
+    <p class="sub" id="sub">Practice the first half hour of an AI agent incident before you need it.</p>
+  </div>
+</header>
+
+<style>
+main{padding-block:clamp(28px,4vw,48px)}
+.grid{display:grid;gap:44px 56px}
+@media (min-width:940px){.grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}}
+.setup{font-size:clamp(17px,1.6vw,19px);max-width:60ch;margin:0 0 24px}
+.setup b{font-weight:700}
+.clock{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:16px 0;border-block:2px solid var(--ink)}
+.time{font-size:clamp(52px,9vw,84px);font-weight:800;font-stretch:120%;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;min-width:4.2ch}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px}
+.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.due{background:var(--pink);border-color:var(--pink);color:#14112a}
+.hint{flex-basis:100%;color:var(--soft);font-size:15px;margin:0}
+.injects{margin-top:22px;display:grid;gap:14px}
+.inj{border:1.5px solid var(--line);padding:16px 18px}
+.inj.latest{border:2.5px solid var(--acc)}
+.inj.locked{border-style:dashed;color:var(--soft)}
+.at{font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums;margin-right:10px}
+.locked .at{color:var(--soft)}
+.inj h3{display:inline;font-size:19px;line-height:1.3;margin:0}
+.inj p{margin:8px 0 0;max-width:62ch}
+.q{font-weight:650}
+.inj details{margin-top:10px;color:var(--soft);font-size:15px}
+.inj summary{cursor:pointer;min-height:32px;font-weight:600}
+</style>
+<main class="wrap grid">
+  <div>
+    <h2>The setup</h2>
+    <p class="setup" id="setup"></p>
+    <div class="clock">
+      <div class="time" id="time" aria-label="Elapsed time">00:00</div>
+      <div class="ctrl">
+        <button class="primary" id="go">Start clock</button>
+        <button id="next">Next inject</button>
+        <button id="reset">Reset</button>
+      </div>
+      <p class="hint" id="hint" aria-live="polite"></p>
+    </div>
+    <ol class="injects" id="injects" aria-live="polite"></ol>
+  </div>
+
+  <style>
+  .side>section{margin-bottom:40px}
+  .steps{counter-reset:s}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:2em minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+  .steps li::before{content:counter(s);font-weight:800;color:var(--acc)}
+  .roles li{padding:10px 0;border-top:1px solid var(--line)}
+  .roles b,.moves b{display:block}
+  .moves label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+  .moves input{width:22px;height:22px;flex:none;margin:3px 0 0;accent-color:var(--blue)}
+  .moves input:checked+span{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--acc)}
+  .count{color:var(--soft);font-size:15px;margin:10px 0 0}
+  </style>
+  <div class="side">
+    <section>
+      <h2>How to run it</h2>
+      <ol class="steps">
+        <li>Pick a scenario and a facilitator. The facilitator reads the injects and plays everyone outside the room.</li>
+        <li>Hand out the roles below. In a small team, people double up.</li>
+        <li>Read the setup aloud and start the clock.</li>
+        <li>Reveal an inject about every five minutes, or sooner if the team is ahead of the story.</li>
+        <li>At 30 minutes, stop the clock and run the debrief.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Roles</h2>
+      <ul class="roles">
+        <li><b>Incident commander</b>Makes the calls and keeps everyone on one problem at a time.</li>
+        <li><b>Operator</b>Has hands on the agent, the vendor and the systems it touches.</li>
+        <li><b>Comms lead</b>Owns every message to the people affected, staff, partners and press.</li>
+        <li><b>Scribe</b>Writes down what happened and when, for the review.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>The moves</h2>
+      <div class="moves" id="moves"></div>
+      <p class="count" id="count"></p>
+    </section>
+  </div>
+</main>
+
+<style>
+.debrief{border-top:2px solid var(--ink);padding-block:clamp(36px,5vw,56px)}
+.dq{display:grid;gap:4px 48px;max-width:1000px}
+@media (min-width:760px){.dq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.dq li{font-size:clamp(17px,1.6vw,19px);padding:12px 0;border-top:1px solid var(--line)}
+footer{color:var(--soft);font-size:14px;padding-block:8px 40px}
+</style>
+<section class="wrap debrief" id="debrief">
+  <h2>Debrief</h2>
+  <ul class="dq" id="dq"></ul>
+</section>
+<footer class="wrap">Sketches by Claude for Amy Quispe. The organizations, people and numbers are fictional.</footer>
+
+<script>
+{
+  const SC = [
+    {id:"clinic", tab:"Clinic", title:"The scheduling agent goes off script",
+     sub:"Practice the first half hour of an AI agent incident before you need it.",
+     setup:"<b>Riverbend Community Health</b> is a 14-person clinic. Since September, an AI agent has run its text line: it answers questions and books flu and COVID shots straight into the clinic calendar. It's 4:40 on a Friday afternoon, and most staff leave at 5.",
+     inj:[
+      {at:0, title:"The front desk", body:"Three people walk in holding text confirmations for 5:00 appointments at the Eastside site. Eastside closed in October.", q:"Who is running this? What's the first thing you need to know?", note:"Let them ask questions. The receptionist only knows what's on those three phones."},
+      {at:5, title:"The group chat", body:"A neighbor posts in the Riverbend parents' group: “The clinic bot says I can bring all three kids for shots tomorrow at 9. Is that real?” The clinic is closed on Saturdays. The post has 40 replies.", q:"Is this one incident or two? Who speaks for the clinic in public?", note:"If nobody has named an incident commander yet, have a staff member ask who's in charge."},
+      {at:10, title:"The logs", body:"The operator pulls the agent's message log. Since a vendor update at 1:12 PM, it has sent 214 confirmations. About 60 point to Eastside, 30 are for Saturday, and a dozen Spanish-language replies have the wrong date.", q:"What do you contain first, and how?", note:"If no one asks how to turn the agent off, have the operator ask."},
+      {at:15, title:"The kill switch", body:"The vendor's support line says pausing the agent also stops reminder texts for 1,100 correct appointments next week. Rolling back the update takes “up to two hours.”", q:"Pause it, roll it back, or narrow what it can do? Who gets to decide?", note:"There's no clean answer. Push them to say who decided and why, out loud, for the scribe."},
+      {at:20, title:"The reporter", body:"A reporter from the Riverbend Courier emails: “We're hearing the clinic's AI is double-booking vaccines. Can you comment by 6?”", q:"What do you say, and in which languages?", note:"Play the reporter as friendly but on deadline. Ask a follow-up if their answer dodges."},
+      {at:25, title:"The shortcut", body:"Someone suggests the fastest fix: have the agent text everyone a correction.", q:"Do you trust it to? What would you need to check first?", note:"This is the twist. A correction sent by the same broken agent can make things worse."}],
+     debrief:["How did you find out? How could you find out sooner?","Could you turn the agent off? How long did it take, and what else stopped when you did?","Who was allowed to make that call, and did everyone know it?","What did you tell people, in which languages, and through which channels?","Who took care of the people who had already shown up?","What is the one thing you'll change before the next drill?"]},
+    {id:"legal-aid", tab:"Legal aid", title:"The assistant emails the wrong people",
+     sub:"Practice cutting off an AI assistant that's sharing what it shouldn't.",
+     setup:"<b>Northside Legal Aid</b> is a 9-person nonprofit that helps tenants facing eviction. Last month it gave an AI assistant access to its case files and email, so it could send clients follow-ups after intake calls. On Tuesday, someone switched on its new auto-send setting. It's Wednesday, 10:15 in the morning.",
+     inj:[
+      {at:0, title:"The wrong attachment", body:"A client calls, upset. This morning's follow-up email from your office had another family's eviction notice attached, with their name and address.", q:"Who is running this? What do you do in the next five minutes?", note:"The caller wants to know whether her own file went to someone else too. Nobody knows yet."},
+      {at:5, title:"The other side", body:"An attorney for a landlord in one of your cases replies to an email: “I think your office sent me your client's intake summary. Was that meant for us?”", q:"How does this change how serious this is? Who needs to know right now?", note:"Let the team realize privileged information may be involved. Don't explain what that means legally; ask who would know."},
+      {at:10, title:"The logs", body:"The operator finds that since auto-send went on, the assistant has sent 86 follow-ups. At least 11 went to the wrong people or carried the wrong files. It has been pulling addresses from a shared contact list that includes opposing counsel.", q:"What do you shut off, and what do you keep running?", note:"If they only turn off auto-send, ask whether the assistant can still read every case file."},
+      {at:15, title:"The export", body:"The vendor can cut the assistant's email access in minutes, but a full record of what went to whom will take 48 hours. The assistant also books intake calls, and Thursday's calendar is full.", q:"What do you need to know before Friday, and how do you get it without the export?", note:"Push them to name a manual workaround for intake calls, and who owns it."},
+      {at:20, title:"The obligations", body:"Your board chair texts: “Do we have to report this? To clients? The bar? Our funders?” Nobody in the room is sure.", q:"Who do you call to find out, and by when?", note:"The goal isn't to settle the legal question in the room. It's to know who answers it, and how fast."},
+      {at:25, title:"The apology", body:"Someone has the assistant draft an apology to every affected client. “It's already written. We just have to hit send.”", q:"Do you send it? What would you check first?", note:"This is the twist. Same assistant, same contact list: an apology could leak again, and counsel hasn't reviewed it."}],
+     debrief:["How did you find out? How could you find out sooner?","How quickly could you cut the assistant off from email and client files?","Did you know who you had to notify, and who would tell you for certain?","Who called the affected clients, and what did they say?","What can the assistant reach that it doesn't need?","What is the one thing you'll change before the next drill?"]},
+    {id:"food-pantry", tab:"Food pantry", title:"The ordering agent gets stuck in a loop",
+     sub:"Practice stopping an AI agent that keeps doing the same thing, faster than you can notice.",
+     setup:"<b>Eastgate Food Pantry</b> runs on 6 staff and about 80 volunteers. An AI agent watches inventory and places orders with a wholesaler and the regional food bank. Last night the wholesaler redesigned its ordering site. It's Thursday at 11 AM, and tomorrow is distribution day.",
+     inj:[
+      {at:0, title:"The delivery", body:"A truck is at the loading dock with 12 pallets of canned beans. The paperwork says “order 1 of 9.” You order beans once a month.", q:"Who is running this? Do you sign for the delivery?", note:"The driver is friendly but has four more stops. Make them decide."},
+      {at:5, title:"The card", body:"Your finance volunteer forwards a fraud alert. The pantry's card was declined after nine charges to the wholesaler since 6 AM.", q:"Is the card the problem, or a symptom? Who calls the bank?", note:"If they assume fraud, let them run with it for a minute before the next inject."},
+      {at:10, title:"The logs", body:"The agent's log shows nine orders this morning. Each time, the wholesaler's new confirmation page didn't match what the agent expected, so it assumed the order failed and tried again. It has also asked the regional food bank for an “urgent restock” every 20 minutes.", q:"What do you stop first, and how?", note:"If no one asks how to turn the agent off, have the operator ask."},
+      {at:15, title:"The partner", body:"The regional food bank's coordinator calls: “Are you okay? We have 30 urgent requests from you. We were about to send our emergency truck.”", q:"What do you tell them, and who tells them?", note:"Play the coordinator as worried and kind. They'll ask what else from your account they should ignore."},
+      {at:20, title:"The budget", body:"The AI vendor's dashboard shows the agent has used 40% of this month's usage budget since midnight. Pausing it also stops the shift reminders it texts to tomorrow's volunteers.", q:"Pause it anyway? How do volunteers get their reminders?", note:"There's no clean answer. Make them say who decided and why, out loud, for the scribe."},
+      {at:25, title:"The quick fix", body:"Someone suggests telling the agent “only order once a day” and turning it back on before tomorrow's distribution.", q:"Is that a fix? What would have to be true before it runs again?", note:"This is the twist. An instruction isn't a guardrail. Ask what hard limit, like a spending cap or an approval step, would have stopped this."}],
+     debrief:["How did you find out? What should have alerted you first?","What could the agent spend or order without a person saying yes?","How did you stop it, and what else stopped with it?","Who talked to the wholesaler, the bank and the regional food bank?","What would have to be true before you turn it back on?","What is the one thing you'll change before the next drill?"]}
+  ];
+  const MOVES = [
+    ["Detect","Notice something is wrong and say so out loud."],
+    ["Declare","Name an incident commander and a scribe."],
+    ["Contain","Stop the agent from doing more harm: pause it, roll it back, cut its access or narrow what it can do."],
+    ["Communicate","Tell the people affected, staff, partners and press, in the languages you serve."],
+    ["Recover","Undo the damage and take care of the people it reached."],
+    ["Learn","Hold a blameless review and change one thing before the next drill."]
+  ];
+  const $ = id => document.getElementById(id);
+  const fmt = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  const fresh = () => ({rev:1, t:0, run:false, done:[]});
+  const byId = id => SC.find(s => s.id === id) || SC[0];
+  let st = {sc:"clinic", runs:{}};
+  SC.forEach(s => st.runs[s.id] = fresh());
+  let iv = null, armed = false;
+  const cur = () => byId(st.sc);
+  const run = () => st.runs[st.sc];
+
+  function renderHead() {
+    const s = cur();
+    $("tabs").innerHTML = SC.map(x => '<a href="#' + x.id + '"' + (x.id === s.id ? ' aria-current="true"' : '') + '>' + x.tab + '</a>').join("");
+    $("title").textContent = s.title;
+    $("sub").textContent = s.sub;
+    $("setup").innerHTML = s.setup;
+    $("dq").innerHTML = s.debrief.map(q => "<li>" + q + "</li>").join("");
+  }
+
+  function renderClock() {
+    const r = run(), inj = cur().inj;
+    $("time").textContent = fmt(r.t);
+    $("go").textContent = r.run ? "Pause clock" : (r.t ? "Resume clock" : "Start clock");
+    const nx = inj[r.rev];
+    const btn = $("next");
+    if (nx) {
+      const due = r.t >= nx.at * 60;
+      btn.textContent = due ? "Next inject: due now" : "Next inject";
+      btn.classList.toggle("due", due);
+      $("hint").textContent = due ? "Inject " + (r.rev + 1) + " is due. Reveal it when the room is ready." : "Inject " + (r.rev + 1) + " is due at " + fmt(nx.at * 60) + ".";
+    } else {
+      btn.textContent = "Go to debrief";
+      btn.classList.toggle("due", r.t >= 1800);
+      $("hint").textContent = r.t >= 1800 ? "Time's up. Stop the clock and debrief." : "All injects are out. Debrief at 30:00.";
+    }
+  }
+
+  function renderInjects() {
+    const r = run();
+    $("injects").innerHTML = cur().inj.map((x, i) => {
+      const at = '<span class="at">T+' + String(x.at).padStart(2, "0") + '</span>';
+      if (i >= r.rev) return '<li class="inj locked">' + at + '<h3>Inject ' + (i + 1) + '</h3><p>Hidden until the facilitator reveals it.</p></li>';
+      return '<li class="inj' + (i === r.rev - 1 ? ' latest' : '') + '">' + at + '<h3>' + x.title + '</h3><p>' + x.body + '</p><p class="q">' + x.q + '</p><details><summary>Facilitator note</summary>' + x.note + '</details></li>';
+    }).join("");
+  }
+
+  function renderMoves() {
+    const r = run();
+    $("moves").innerHTML = MOVES.map((m, i) => '<label><input type="checkbox" id="m' + i + '"' + (r.done.includes(i) ? " checked" : "") + '><span><b>' + m[0] + '</b>' + m[1] + '</span></label>').join("");
+    $("count").textContent = r.done.length + " of " + MOVES.length + " moves made";
+  }
+
+  function renderAll() { renderHead(); renderInjects(); renderMoves(); renderClock(); }
+
+  function tick() { run().t++; renderClock(); }
+  function setRun(on) {
+    run().run = on;
+    clearInterval(iv);
+    if (on) iv = setInterval(tick, 1000);
+    renderClock();
+  }
+
+  function show(id) {
+    const next = byId(id).id;
+    if (next !== st.sc) {
+      run().run = false;
+      clearInterval(iv);
+      st.sc = next;
+      armed = false;
+      $("reset").textContent = "Reset";
+    }
+    renderAll();
+    setRun(run().run);
+  }
+
+  $("go").addEventListener("click", () => setRun(!run().run));
+  $("next").addEventListener("click", () => {
+    const r = run(), inj = cur().inj;
+    if (r.rev < inj.length) {
+      r.rev++;
+      renderInjects();
+      renderClock();
+      const el = $("injects").children[r.rev - 1];
+      if (el) el.scrollIntoView({block:"nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+    } else {
+      $("debrief").scrollIntoView({block:"start"});
+    }
+  });
+  $("reset").addEventListener("click", () => {
+    if (!armed) {
+      armed = true;
+      $("reset").textContent = "Tap again to reset";
+      setTimeout(() => { armed = false; $("reset").textContent = "Reset"; }, 3000);
+      return;
+    }
+    armed = false;
+    $("reset").textContent = "Reset";
+    clearInterval(iv);
+    st.runs[st.sc] = fresh();
+    renderAll();
+  });
+  $("moves").addEventListener("change", e => {
+    const r = run(), i = Number(e.target.id.slice(1));
+    r.done = e.target.checked ? [...new Set([...r.done, i])] : r.done.filter(x => x !== i);
+    $("count").textContent = r.done.length + " of " + MOVES.length + " moves made";
+  });
+  addEventListener("hashchange", () => show(location.hash.slice(1)));
+
+  function clean(d) {
+    const out = fresh();
+    if (!d || typeof d !== "object") return out;
+    out.rev = Math.min(Math.max(Number(d.rev) || 1, 1), 6);
+    out.t = Math.max(Number(d.t) || 0, 0);
+    out.run = !!d.run;
+    out.done = Array.isArray(d.done) ? d.done.filter(x => Number.isInteger(x) && x >= 0 && x < MOVES.length) : [];
+    return out;
+  }
+
+  function start(d) {
+    if (d && typeof d === "object" && d.runs && typeof d.runs === "object") {
+      SC.forEach(s => st.runs[s.id] = clean(d.runs[s.id]));
+      st.sc = byId(d.sc).id;
+    }
+    const h = location.hash.slice(1);
+    if (SC.some(s => s.id === h) && h !== st.sc) {
+      SC.forEach(s => { if (s.id !== h) st.runs[s.id].run = false; });
+      st.sc = h;
+    }
+    SC.forEach(s => { if (s.id !== st.sc) st.runs[s.id].run = false; });
+    renderAll();
+    setRun(run().run);
+  }
+
+  window.claude?.hot?.snapshot(() => st);
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
