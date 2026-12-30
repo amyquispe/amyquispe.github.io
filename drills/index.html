@@ -228,6 +228,14 @@ main{padding-block:clamp(28px,4vw,48px)}
 .dq{display:grid;gap:4px 48px;max-width:1000px}
 @media (min-width:760px){.dq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .dq li{font-size:clamp(17px,1.6vw,19px);padding:12px 0;border-top:1px solid var(--line)}
+.record{margin:36px 0 0;padding-top:26px;border-top:1px solid var(--line);max-width:820px}
+.record h3{font-size:clamp(20px,2.2vw,24px);line-height:1.2;margin:0 0 6px}
+.rhint{color:var(--soft);font-size:15px;margin:0 0 18px;max-width:62ch}
+.record label{display:grid;gap:6px;font-weight:650;margin:0 0 16px}
+.record textarea{font:inherit;font-weight:400;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:0;padding:10px 12px;min-height:84px;resize:vertical;width:100%}
+.rout{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:15px;line-height:1.5;background:light-dark(#f4f7fa,#141d38);padding:14px 16px;margin:4px 0 14px}
+.sendrec{display:inline-flex;align-items:center;min-height:46px;color:var(--acc);font-weight:700;text-underline-offset:3px}
+.rnote{color:var(--soft);font-size:14px;margin:8px 0 0;max-width:62ch}
 footer{color:var(--soft);font-size:14px;padding-block:8px 40px}
 footer a,.runone a{color:var(--acc);text-underline-offset:3px}
 .runone{font-size:clamp(18px,1.8vw,21px);font-weight:600;max-width:52ch;margin:32px 0 0}
@@ -235,6 +243,15 @@ footer a,.runone a{color:var(--acc);text-underline-offset:3px}
 <section class="wrap debrief" id="debrief">
   <h2>Debrief</h2>
   <ul class="dq" id="dq"><li>How did you find out? How could you find out sooner?</li><li>Could you turn the agent off? How long did it take, and what else stopped when you did?</li><li>Who was allowed to make that call, and did everyone know it?</li><li>What did you tell people, in which languages, and through which channels?</li><li>Who took care of the people who had already shown up?</li><li>What is the one thing you'll change before the next drill?</li></ul>
+  <div class="record">
+    <h3>Keep a record</h3>
+    <p class="rhint">The scribe can fill this in during the debrief. The moves you checked off are already here, with the time on the clock. Nothing leaves this page unless you copy or send it. It stays in this browser for 12 hours, or until you press Reset.</p>
+    <label for="change">The one thing you'll change before the next drill<textarea id="change" rows="3"></textarea></label>
+    <label for="extra">Anything else worth remembering<textarea id="extra" rows="3"></textarea></label>
+    <pre class="rout" id="rout" aria-label="Your record"></pre>
+    <div class="ctrl"><button class="primary" id="copyRec" type="button">Copy the record</button><a class="sendrec" id="sendRec" href="mailto:quispe.amy@gmail.com?subject=Drill%20record">Send it to Amy</a></div>
+    <p class="rnote" id="recMsg" aria-live="polite">Sending it opens your email with the record filled in, so you can edit it first. It helps Amy improve the drills.</p>
+  </div>
   <p class="runone">Want to run a drill with your team? Email me at <a href="mailto:quispe.amy@gmail.com">quispe.amy@gmail.com</a>, or find me on <a href="https://www.linkedin.com/in/amyquispe">LinkedIn</a>.</p>
 </section>
 <footer class="wrap">Claude wrote and built these drills (<a href="../ai/">how I use AI</a>). The organizations, people and numbers are fictional.</footer>
@@ -286,7 +303,9 @@ footer a,.runone a{color:var(--acc);text-underline-offset:3px}
   ];
   const $ = id => document.getElementById(id);
   const fmt = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
-  const fresh = () => ({rev:1, t:0, run:false, done:[]});
+  const fresh = () => ({rev:1, t:0, run:false, done:[], at:{}, change:"", extra:""});
+  const KEY = "aq-drills-1";
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({...st, savedAt: Date.now()})); } catch (e) {} };
   const byId = id => SC.find(s => s.id === id) || SC[0];
   let st = {sc:"clinic", runs:{}};
   SC.forEach(s => st.runs[s.id] = fresh());
@@ -368,14 +387,36 @@ footer a,.runone a{color:var(--acc);text-underline-offset:3px}
     box.innerHTML = fac + sheet("cardsheet", inj.slice(0, 4)) + sheet("cardsheet", [...inj.slice(4), moves, deb]) + sheet("tentsheet", tents.slice(0, 2)) + sheet("tentsheet", tents.slice(2)) + log;
   }
 
-  function renderAll() { renderHead(); renderInjects(); renderMoves(); renderClock(); renderCards(); }
+  function record() {
+    const s = cur(), r = run();
+    const date = new Date().toLocaleDateString("en-US", {weekday:"long", month:"long", day:"numeric", year:"numeric"});
+    const made = r.done.slice().sort((a, b) => (r.at[a] ?? 0) - (r.at[b] ?? 0));
+    const missed = MOVES.map((m, i) => i).filter(i => !r.done.includes(i));
+    const lines = [s.tab + " drill: " + s.title, date + " · clock at " + fmt(r.t), "", made.length ? "Moves made" : "No moves checked off yet"];
+    made.forEach(i => lines.push((r.at[i] != null ? fmt(r.at[i]) : "--:--") + "  " + MOVES[i][0]));
+    if (made.length && missed.length) lines.push("", "Not made: " + missed.map(i => MOVES[i][0]).join(", "));
+    if (r.change.trim()) lines.push("", "The one thing we'll change before the next drill", r.change.trim());
+    if (r.extra.trim()) lines.push("", "Anything else", r.extra.trim());
+    lines.push("", "From amyquispe.com/drills");
+    return lines.join("\n");
+  }
 
-  function tick() { run().t++; renderClock(); }
+  function renderRecord(fields) {
+    const r = run(), text = record();
+    if (fields) { $("change").value = r.change; $("extra").value = r.extra; }
+    $("rout").textContent = text;
+    $("sendRec").href = "mailto:quispe.amy@gmail.com?subject=" + encodeURIComponent("Drill record: " + cur().tab) + "&body=" + encodeURIComponent(text);
+  }
+
+  function renderAll() { renderHead(); renderInjects(); renderMoves(); renderClock(); renderCards(); renderRecord(true); }
+
+  function tick() { run().t++; renderClock(); save(); }
   function setRun(on) {
     run().run = on;
     clearInterval(iv);
     if (on) iv = setInterval(tick, 1000);
     renderClock();
+    save();
   }
 
   function show(h) {
@@ -394,6 +435,7 @@ footer a,.runone a{color:var(--acc);text-underline-offset:3px}
     renderAll();
     setRun(run().run);
     if (cards !== was) scrollTo(0, 0);
+    save();
   }
 
   $("go").addEventListener("click", () => setRun(!run().run));
@@ -402,6 +444,7 @@ footer a,.runone a{color:var(--acc);text-underline-offset:3px}
     const r = run(), inj = cur().inj;
     if (r.rev < inj.length) {
       r.rev++;
+      save();
       renderInjects();
       renderClock();
       const el = $("injects").children[r.rev - 1];
@@ -422,11 +465,32 @@ footer a,.runone a{color:var(--acc);text-underline-offset:3px}
     clearInterval(iv);
     st.runs[st.sc] = fresh();
     renderAll();
+    save();
   });
   $("moves").addEventListener("change", e => {
     const r = run(), i = Number(e.target.id.slice(1));
     r.done = e.target.checked ? [...new Set([...r.done, i])] : r.done.filter(x => x !== i);
+    if (e.target.checked) r.at[i] = r.t; else delete r.at[i];
     $("count").textContent = r.done.length + " of " + MOVES.length + " moves made";
+    renderRecord(false);
+    save();
+  });
+  ["change", "extra"].forEach(id => $(id).addEventListener("input", e => {
+    run()[id] = e.target.value.slice(0, 4000);
+    renderRecord(false);
+    save();
+  }));
+  $("copyRec").addEventListener("click", async e => {
+    const b = e.target, text = record();
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (err) {
+      const a = document.createElement("textarea");
+      a.value = text; a.style.cssText = "position:fixed;opacity:0"; document.body.append(a); a.select();
+      try { ok = document.execCommand("copy"); } catch (err2) {}
+      a.remove();
+    }
+    b.textContent = ok ? "Copied" : "Select the record to copy it";
+    setTimeout(() => { b.textContent = "Copy the record"; }, 1800);
   });
   addEventListener("hashchange", () => show(location.hash.slice(1)));
 
@@ -437,10 +501,21 @@ footer a,.runone a{color:var(--acc);text-underline-offset:3px}
     out.t = Math.max(Number(d.t) || 0, 0);
     out.run = !!d.run;
     out.done = Array.isArray(d.done) ? d.done.filter(x => Number.isInteger(x) && x >= 0 && x < MOVES.length) : [];
+    if (d.at && typeof d.at === "object") out.done.forEach(i => { const v = Number(d.at[i]); if (Number.isFinite(v) && v >= 0) out.at[i] = Math.floor(v); });
+    out.change = typeof d.change === "string" ? d.change.slice(0, 4000) : "";
+    out.extra = typeof d.extra === "string" ? d.extra.slice(0, 4000) : "";
     return out;
   }
 
   function start(d) {
+    if (!(d && typeof d === "object" && d.runs)) {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+      if (saved && typeof saved === "object" && saved.runs && Date.now() - (Number(saved.savedAt) || 0) < 12 * 3600 * 1000) {
+        d = saved;
+        Object.values(d.runs).forEach(x => { if (x && typeof x === "object") x.run = false; });
+      }
+    }
     if (d && typeof d === "object" && d.runs && typeof d.runs === "object") {
       SC.forEach(s => st.runs[s.id] = clean(d.runs[s.id]));
       st.sc = byId(d.sc).id;
