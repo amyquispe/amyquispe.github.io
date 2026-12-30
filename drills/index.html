@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI tabletop exercises</title>
-<meta name="claude:search" content="Three tabletop incident-response drills for small teams that use AI agents: a clinic's scheduling agent booking wrong appointments, a legal aid office's assistant emailing client files to the wrong people, and a food pantry's ordering agent stuck in a reorder loop. A facilitator picks one, runs a 30-minute clock and reveals timed injects while the team takes roles, ticks off moves and debriefs. Cobalt header, big timer, pink accents. Also called game days or incident simulations.">
+<meta name="claude:search" content="Three tabletop incident-response drills for small teams that use AI agents: a clinic's scheduling agent booking wrong appointments, a legal aid office's assistant emailing client files to the wrong people, and a food pantry's ordering agent stuck in a reorder loop. A facilitator picks one, runs a 30-minute clock and reveals timed injects while the team takes roles, ticks off moves and debriefs. A separate facilitator's copy shows every inject and note. Night-blue header, big timer, gold accents. Also called game days or incident simulations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <style>
-:root{color-scheme:light dark;--blue:light-dark(#2340d8,#1c30b0);--bg:light-dark(#ffffff,#0c0f1f);--ink:light-dark(#11142b,#eceefa);--soft:light-dark(#4b5170,#a7adc9);--acc:light-dark(#2340d8,#ff9ec2);--line:light-dark(#d4d8e8,#2c3252);--pink:#ff9ec2}
+:root{color-scheme:light dark;--blue:#0c1730;--bg:light-dark(#ffffff,#0c1227);--ink:light-dark(#0c1227,#eef1f7);--soft:light-dark(#4a4f68,#a9b0c8);--acc:light-dark(#4f4d8f,#f6c9a2);--line:light-dark(#d9ddea,#2a3050);--pink:#ffd79a;--btn:light-dark(#0c1730,#f6c9a2);--onbtn:light-dark(#ffffff,#0c1227);--notebg:light-dark(#fbe6d3,#2b2752)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -35,13 +35,15 @@ header :focus-visible{outline-color:var(--pink)}
 .tabs a[aria-current="true"]:hover{background:#fff}
 h1{font-size:clamp(34px,5.4vw,60px);line-height:1.02;font-stretch:118%;font-weight:800;letter-spacing:-.015em;margin:0;max-width:17ch}
 .sub{font-size:clamp(17px,1.8vw,20px);max-width:48ch;margin:14px 0 0}
+.for{font-size:15px;color:var(--pink);max-width:52ch;margin:10px 0 0}
 </style>
 <header>
   <div class="wrap">
     <p class="kick"><a class="home" href="../">Amy Quispe</a> · AI tabletop exercises · about 30 minutes each · 3 to 6 people</p>
-    <nav class="tabs" aria-label="Scenarios" id="tabs"></nav>
+    <nav class="tabs" aria-label="Scenarios" id="tabs"><a href="#clinic" aria-current="true">Clinic</a><a href="#legal-aid">Legal aid</a><a href="#food-pantry">Food pantry</a></nav>
     <h1 id="title">The scheduling agent goes off script</h1>
     <p class="sub" id="sub">Practice the first half hour of an AI agent incident before you need it.</p>
+    <p class="for">For small organizations and local government teams that are starting to use AI agents.</p>
   </div>
 </header>
 
@@ -54,7 +56,7 @@ main{padding-block:clamp(28px,4vw,48px)}
 .clock{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:16px 0;border-block:2px solid var(--ink)}
 .time{font-size:clamp(52px,9vw,84px);font-weight:800;font-stretch:120%;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;min-width:4.2ch}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px}
-.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.primary{background:var(--btn);border-color:var(--btn);color:var(--onbtn)}
 .due{background:var(--pink);border-color:var(--pink);color:#14112a}
 .hint{flex-basis:100%;color:var(--soft);font-size:15px;margin:0}
 .injects{margin-top:22px;display:grid;gap:14px}
@@ -66,13 +68,17 @@ main{padding-block:clamp(28px,4vw,48px)}
 .inj h3{display:inline;font-size:19px;line-height:1.3;margin:0}
 .inj p{margin:8px 0 0;max-width:62ch}
 .q{font-weight:650}
-.inj details{margin-top:10px;color:var(--soft);font-size:15px}
-.inj summary{cursor:pointer;min-height:32px;font-weight:600}
+.inj.upcoming{border-style:dashed}
+.upnote{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+.note{background:var(--notebg);padding:10px 12px;font-size:15px}
+.fac{background:var(--pink);color:#0c1227;padding:12px 16px;font-weight:600;margin:0 0 22px;line-height:1.45}
+.fac a{color:inherit;font-weight:700;text-underline-offset:3px}
 </style>
 <main class="wrap grid">
   <div>
+    <p class="fac" id="fac" hidden>Facilitator's copy: every inject and note is showing. Keep this screen to yourself, and run <a id="teamLink" href="#clinic">the team's copy</a> on the shared screen.</p>
     <h2>The setup</h2>
-    <p class="setup" id="setup"></p>
+    <p class="setup" id="setup"><b>Riverbend Community Health</b> is a 14-person clinic. Since September, an AI agent has run its text line: it answers questions and books flu and COVID shots straight into the clinic calendar. It's 4:40 on a Friday afternoon, and most staff leave at 5.</p>
     <div class="clock">
       <div class="time" id="time" aria-label="Elapsed time">00:00</div>
       <div class="ctrl">
@@ -80,28 +86,34 @@ main{padding-block:clamp(28px,4vw,48px)}
         <button id="next">Next inject</button>
         <button id="reset">Reset</button>
       </div>
-      <p class="hint" id="hint" aria-live="polite"></p>
+      <p class="hint" id="hint" aria-live="polite">Inject 2 is due at 05:00.</p>
     </div>
-    <ol class="injects" id="injects" aria-live="polite"></ol>
+    <ol class="injects" id="injects" aria-live="polite"><li class="inj latest"><span class="at">T+00</span><h3>The front desk</h3><p>Three people walk in holding text confirmations for 5:00 appointments at the Eastside site. Eastside closed in October.</p><p class="q">Who is running this? What's the first thing you need to know?</p></li><li class="inj locked"><span class="at">T+05</span><h3>Inject 2</h3><p>Hidden until the facilitator reveals it.</p></li><li class="inj locked"><span class="at">T+10</span><h3>Inject 3</h3><p>Hidden until the facilitator reveals it.</p></li><li class="inj locked"><span class="at">T+15</span><h3>Inject 4</h3><p>Hidden until the facilitator reveals it.</p></li><li class="inj locked"><span class="at">T+20</span><h3>Inject 5</h3><p>Hidden until the facilitator reveals it.</p></li><li class="inj locked"><span class="at">T+25</span><h3>Inject 6</h3><p>Hidden until the facilitator reveals it.</p></li></ol>
   </div>
 
   <style>
   .side>section{margin-bottom:40px}
+  .origin p{margin:0;max-width:52ch}
   .steps{counter-reset:s}
   .steps li{counter-increment:s;display:grid;grid-template-columns:2em minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line)}
   .steps li::before{content:counter(s);font-weight:800;color:var(--acc)}
   .roles li{padding:10px 0;border-top:1px solid var(--line)}
   .roles b,.moves b{display:block}
   .moves label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
-  .moves input{width:22px;height:22px;flex:none;margin:3px 0 0;accent-color:var(--blue)}
+  .moves input{width:22px;height:22px;flex:none;margin:3px 0 0;accent-color:var(--btn)}
+  .steps a{color:var(--acc);font-weight:650;text-underline-offset:3px}
   .moves input:checked+span{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--acc)}
   .count{color:var(--soft);font-size:15px;margin:10px 0 0}
   </style>
   <div class="side">
+    <section class="origin">
+      <h2>Where these come from</h2>
+      <p>At Vaccines.gov I led the incident response process and ran our practice incidents as tabletop games. These drills bring that practice to teams that are starting to rely on AI agents.</p>
+    </section>
     <section>
       <h2>How to run it</h2>
       <ol class="steps">
-        <li>Pick a scenario and a facilitator. The facilitator reads the injects and plays everyone outside the room.</li>
+        <li><span>Pick a scenario and a facilitator. Put this page on the shared screen. The facilitator plays everyone outside the room, and keeps their own copy, with every inject and note, on a separate device: <a id="facLink" href="#clinic-notes">open the facilitator's copy</a>.</span></li>
         <li>Hand out the roles below. In a small team, people double up.</li>
         <li>Read the setup aloud and start the clock.</li>
         <li>Reveal an inject about every five minutes, or sooner if the team is ahead of the story.</li>
@@ -119,8 +131,8 @@ main{padding-block:clamp(28px,4vw,48px)}
     </section>
     <section>
       <h2>The moves</h2>
-      <div class="moves" id="moves"></div>
-      <p class="count" id="count"></p>
+      <div class="moves" id="moves"><label><input type="checkbox" id="m0"><span><b>Detect</b>Notice something is wrong and say so out loud.</span></label><label><input type="checkbox" id="m1"><span><b>Declare</b>Name an incident commander and a scribe.</span></label><label><input type="checkbox" id="m2"><span><b>Contain</b>Stop the agent from doing more harm: pause it, roll it back, cut its access or narrow what it can do.</span></label><label><input type="checkbox" id="m3"><span><b>Communicate</b>Tell the people affected, staff, partners and press, in the languages you serve.</span></label><label><input type="checkbox" id="m4"><span><b>Recover</b>Undo the damage and take care of the people it reached.</span></label><label><input type="checkbox" id="m5"><span><b>Learn</b>Hold a blameless review and change one thing before the next drill.</span></label></div>
+      <p class="count" id="count">0 of 6 moves made</p>
     </section>
   </div>
 </main>
@@ -131,12 +143,15 @@ main{padding-block:clamp(28px,4vw,48px)}
 @media (min-width:760px){.dq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .dq li{font-size:clamp(17px,1.6vw,19px);padding:12px 0;border-top:1px solid var(--line)}
 footer{color:var(--soft);font-size:14px;padding-block:8px 40px}
+footer a,.runone a{color:var(--acc);text-underline-offset:3px}
+.runone{font-size:clamp(18px,1.8vw,21px);font-weight:600;max-width:52ch;margin:32px 0 0}
 </style>
 <section class="wrap debrief" id="debrief">
   <h2>Debrief</h2>
-  <ul class="dq" id="dq"></ul>
+  <ul class="dq" id="dq"><li>How did you find out? How could you find out sooner?</li><li>Could you turn the agent off? How long did it take, and what else stopped when you did?</li><li>Who was allowed to make that call, and did everyone know it?</li><li>What did you tell people, in which languages, and through which channels?</li><li>Who took care of the people who had already shown up?</li><li>What is the one thing you'll change before the next drill?</li></ul>
+  <p class="runone">Want to run a drill with your team? Email me at <a href="mailto:quispe.amy@gmail.com">quispe.amy@gmail.com</a>, or find me on <a href="https://www.linkedin.com/in/amyquispe">LinkedIn</a>.</p>
 </section>
-<footer class="wrap">Sketches by Claude for Amy Quispe. The organizations, people and numbers are fictional.</footer>
+<footer class="wrap">Claude wrote and built these drills (<a href="../ai/">how I use AI</a>). The organizations, people and numbers are fictional.</footer>
 
 <script>
 {
@@ -189,13 +204,17 @@ footer{color:var(--soft);font-size:14px;padding-block:8px 40px}
   const byId = id => SC.find(s => s.id === id) || SC[0];
   let st = {sc:"clinic", runs:{}};
   SC.forEach(s => st.runs[s.id] = fresh());
-  let iv = null, armed = false;
+  let iv = null, armed = false, notes = false;
   const cur = () => byId(st.sc);
   const run = () => st.runs[st.sc];
+  const parse = h => { const m = /^(.+?)(-notes)?$/.exec(h || ""); return m ? {id: m[1], notes: !!m[2]} : {id: "", notes: false}; };
 
   function renderHead() {
     const s = cur();
-    $("tabs").innerHTML = SC.map(x => '<a href="#' + x.id + '"' + (x.id === s.id ? ' aria-current="true"' : '') + '>' + x.tab + '</a>').join("");
+    $("tabs").innerHTML = SC.map(x => '<a href="#' + x.id + (notes ? '-notes' : '') + '"' + (x.id === s.id ? ' aria-current="true"' : '') + '>' + x.tab + '</a>').join("");
+    $("fac").hidden = !notes;
+    $("facLink").href = "#" + s.id + "-notes";
+    $("teamLink").href = "#" + s.id;
     $("title").textContent = s.title;
     $("sub").textContent = s.sub;
     $("setup").innerHTML = s.setup;
@@ -224,8 +243,10 @@ footer{color:var(--soft);font-size:14px;padding-block:8px 40px}
     const r = run();
     $("injects").innerHTML = cur().inj.map((x, i) => {
       const at = '<span class="at">T+' + String(x.at).padStart(2, "0") + '</span>';
-      if (i >= r.rev) return '<li class="inj locked">' + at + '<h3>Inject ' + (i + 1) + '</h3><p>Hidden until the facilitator reveals it.</p></li>';
-      return '<li class="inj' + (i === r.rev - 1 ? ' latest' : '') + '">' + at + '<h3>' + x.title + '</h3><p>' + x.body + '</p><p class="q">' + x.q + '</p><details><summary>Facilitator note</summary>' + x.note + '</details></li>';
+      const upcoming = i >= r.rev;
+      if (upcoming && !notes) return '<li class="inj locked">' + at + '<h3>Inject ' + (i + 1) + '</h3><p>Hidden until the facilitator reveals it.</p></li>';
+      const cls = upcoming ? ' upcoming' : (i === r.rev - 1 ? ' latest' : '');
+      return '<li class="inj' + cls + '">' + at + '<h3>' + x.title + '</h3>' + (upcoming ? '<span class="upnote">Not revealed yet</span>' : '') + '<p>' + x.body + '</p><p class="q">' + x.q + '</p>' + (notes ? '<p class="note"><b>Facilitator note.</b> ' + x.note + '</p>' : '') + '</li>';
     }).join("");
   }
 
@@ -245,8 +266,10 @@ footer{color:var(--soft);font-size:14px;padding-block:8px 40px}
     renderClock();
   }
 
-  function show(id) {
-    const next = byId(id).id;
+  function show(h) {
+    const p = parse(h);
+    notes = p.notes;
+    const next = byId(p.id).id;
     if (next !== st.sc) {
       run().run = false;
       clearInterval(iv);
@@ -306,7 +329,9 @@ footer{color:var(--soft);font-size:14px;padding-block:8px 40px}
       SC.forEach(s => st.runs[s.id] = clean(d.runs[s.id]));
       st.sc = byId(d.sc).id;
     }
-    const h = location.hash.slice(1);
+    const p = parse(location.hash.slice(1));
+    notes = p.notes;
+    const h = p.id;
     if (SC.some(s => s.id === h) && h !== st.sc) {
       SC.forEach(s => { if (s.id !== h) st.runs[s.id].run = false; });
       st.sc = h;

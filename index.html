@@ -4,51 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amy Quispe</title>
-<meta name="claude:search" content="A short editorial personal website for a public-interest software engineer. It opens on a bold cobalt-blue header with her name in huge, wide white letters, then a pink band on what she is doing now and thinking about next with a link to her AI tabletop exercises, a featured section on her pandemic-response work in government, three more work highlights, a short about section, and contact links. Visitors skim her story in a minute and follow links to her talk and LinkedIn. Also known as a personal homepage, portfolio or online business card.">
-<meta name="description" content="Amy Quispe is an engineer and public-interest technologist. Tech lead on Vaccines.gov at the U.S. Digital Service; previously Facebook, Medium and Google.">
+<meta name="claude:search" content="A personal website for a software engineer moving into AI safety. It opens on a night-blue header beside an illustration of the Unisphere at dusk, then a peach band about AI tabletop exercises, three featured work stories, a short work history, an about section and contact links. Visitors read her story and follow links to her exercises, talk and profiles. Also known as a personal homepage, portfolio or online CV.">
+<meta name="description" content="Amy Quispe is a software engineer who builds public services people can rely on. At the U.S. Digital Service, she was tech lead for appointment availability on Vaccines.gov, the federal COVID-19 vaccine finder, and led its team to the .gov launch in April 2021. She previously worked at Google, Facebook and Medium, and now works as an Independent Technologist.">
 <meta property="og:title" content="Amy Quispe">
-<meta property="og:description" content="Engineer and public-interest technologist. Tech lead on Vaccines.gov at the U.S. Digital Service; previously Facebook, Medium and Google.">
+<meta property="og:description" content="Independent Technologist · Ex–U.S. Digital Service (Vaccines.gov) · Ex-Google, Facebook, Medium">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amyquispe.com/">
+<meta property="og:image" content="https://amyquispe.com/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="me" href="https://www.linkedin.com/in/amyquispe">
+<link rel="me" href="https://github.com/amyquispe">
+<link rel="me" href="https://bsky.app/profile/amyquispe.bsky.social">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <style>
-:root{color-scheme:light dark;--blue:light-dark(#2340d8,#1c30b0);--bg:light-dark(#ffffff,#0c0f1f);--ink:light-dark(#11142b,#eceefa);--soft:light-dark(#4b5170,#a7adc9);--acc:light-dark(#2340d8,#ff9ec2);--pink:#ff9ec2;--rose:light-dark(#ff9ec2,#3a1631);--on-rose:light-dark(#14112a,#ffd9e8)}
+:root{color-scheme:light dark;--navy:#0c1730;--gold:#ffd79a;--apricot:#f6c9a2;--steel:#f4f7fa;--bg:light-dark(#ffffff,#0c1227);--ink:light-dark(#0c1227,#eef1f7);--soft:light-dark(#4a4f68,#a9b0c8);--acc:light-dark(#4f4d8f,#f6c9a2);--line:light-dark(#dfe2ec,#262c48);--band:light-dark(#f6c9a2,#2b2752);--onband:light-dark(#0c1227,#f7eef0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+@media (min-width:960px){body{font-size:18px}}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
-.band{background:var(--blue);color:#fff}.band :focus-visible{outline-color:var(--pink)}
+.dark{background:var(--navy);color:var(--steel)}.dark :focus-visible{outline-color:var(--gold)}
 .wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(22px,6vw,48px)}
-section{padding-block:clamp(64px,10vw,128px)}
-h2{font-size:clamp(32px,5.5vw,52px);line-height:1.05;font-stretch:118%;font-weight:800;letter-spacing:-.01em;margin:0}
-h3{font-size:clamp(22px,2.4vw,26px);line-height:1.2;font-weight:700;margin:0}
+section{padding-block:clamp(48px,9vw,112px)}
+h2{font-size:clamp(32px,5vw,48px);line-height:1.05;font-stretch:118%;font-weight:800;letter-spacing:-.01em;margin:0}
+h3{font-size:clamp(22px,2.4vw,28px);line-height:1.2;font-weight:700;margin:0}
 ul{list-style:none;margin:0;padding:0}
-.go{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:650;text-decoration:none}
+.ic{width:.85em;height:.85em;flex:none}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:650;text-decoration:none}
 .go:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.yr{color:var(--acc);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ar" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="up" viewBox="0 0 16 16"><path d="M8 14V3M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ext" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 
 <style>
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:76px}
+.hero{position:relative;display:flex;flex-direction:column;overflow:hidden}
+.hero>.wrap{width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:76px;position:relative;z-index:2}
 .mono{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-stretch:125%;font-size:18px;text-decoration:none}
 .top ul{display:flex;gap:clamp(6px,2vw,20px);font-weight:600;margin-right:-10px}
 .top ul a{display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;text-decoration:none}
-.top ul a:hover{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:2px;text-underline-offset:6px}
-.hero{padding-block:clamp(28px,6vh,72px) clamp(64px,9vw,104px)}
-.name{font-size:clamp(56px,17vw,168px);line-height:.88;font-stretch:125%;font-weight:800;letter-spacing:-.025em;margin:0}
-.hgrid{display:grid;gap:24px 64px;margin-top:clamp(36px,5vw,56px)}
-@media (min-width:880px){.hgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end}}
-.tag{font-size:clamp(26px,3.4vw,42px);line-height:1.12;font-weight:700;font-stretch:108%;max-width:19ch;margin:0}
-.lede{font-size:clamp(17px,1.6vw,19px);line-height:1.55;max-width:44ch;margin:0}
-.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;background:#fff;color:var(--blue);border-radius:999px;font-weight:700;text-decoration:none}
-.btn:hover{background:var(--pink);color:#14112a}
+.top ul a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:6px}
+.intro{position:relative;z-index:1;padding-block:clamp(16px,4vh,40px) 40px}
+.name{font-size:clamp(56px,17vw,132px);line-height:.88;font-stretch:125%;font-weight:800;letter-spacing:-.025em;margin:0}
+.title{color:var(--gold);font-size:clamp(15px,1.3vw,17px);font-weight:600;line-height:1.45;margin:22px 0 0;max-width:44ch}
+.line{font-size:clamp(26px,3vw,38px);line-height:1.12;font-weight:700;font-stretch:108%;margin:clamp(18px,2.6vw,28px) 0 0;max-width:20ch;text-wrap:balance}
+.lede{font-size:clamp(17px,1.5vw,19px);line-height:1.55;margin:14px 0 0;max-width:40ch}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 26px;background:var(--gold);color:var(--navy);border-radius:999px;font-weight:700;text-decoration:none}
+.btn:hover{background:var(--apricot)}
+.pic{order:2}
+.pic img{display:block;width:100%;height:clamp(210px,62vw,340px);object-fit:cover;object-position:69% 72%}
+.cap{order:3;margin:0;padding:10px clamp(22px,6vw,48px) 22px;font-size:14px;color:rgb(244 247 250/.82)}
+@media (max-width:600px){.cta{flex-direction:column;align-items:flex-start}}
+@media (min-width:900px){
+  .hero{min-height:clamp(640px,90vh,820px)}
+  .pic{position:absolute;top:0;right:0;bottom:0;width:60%}
+  .pic img{height:100%;object-position:74% 100%;-webkit-mask-image:linear-gradient(to right,transparent,#000 32%);mask-image:linear-gradient(to right,transparent,#000 32%)}
+  .intro{max-width:54%}
+  .name{font-size:min(132px,11.2vw)}
+  .cap{position:absolute;right:0;bottom:0;padding:16px clamp(22px,4vw,48px);text-align:right;z-index:1}
+}
 </style>
-<header class="band" id="top">
+<header class="hero dark" id="top">
+  <picture class="pic">
+    <source type="image/webp" srcset="images/unisphere-1500.webp 1500w, images/unisphere-2400.webp 2400w" sizes="(min-width:900px) 60vw, 100vw">
+    <img src="images/unisphere-1500.jpg" alt="The Unisphere at dusk, with its fountains and a city skyline in the distance" width="1500" height="500">
+  </picture>
   <div class="wrap">
     <nav class="top" aria-label="Main">
       <a class="mono" href="#top">AQ</a>
@@ -58,161 +90,231 @@ ul{list-style:none;margin:0;padding:0}
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <div class="hero">
+    <div class="intro">
       <h1 class="name">Amy<br>Quispe</h1>
-      <div class="hgrid">
-        <p class="tag">I build public tech that holds up when everyone needs it at once.</p>
-        <div>
-          <p class="lede">Engineer from Corona, Queens. Tech lead on Vaccines.gov at the U.S. Digital Service; before that, Facebook, Medium and Google.</p>
-          <div class="cta">
-            <a class="btn" href="#contact">Get in touch</a>
-            <a class="go" href="https://www.usenix.org/conference/srecon23americas/presentation/quispe">Watch my SREcon talk <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
+      <p class="title">Independent Technologist · Ex–U.S. Digital Service (Vaccines.gov) · Ex-Google, Facebook, Medium</p>
+      <p class="line">I get institutions to work together when they'd rather not, and I keep systems up while people depend on them.</p>
+      <p class="lede">Now I'm moving into AI safety: helping governments and small organizations prepare for and respond to AI incidents.</p>
+      <div class="cta">
+        <a class="btn" href="#contact">Get in touch</a>
+        <a class="go" href="https://www.youtube.com/watch?v=mSZThSjfLLw">Watch my SREcon talk <svg class="ic" aria-hidden="true"><use href="#ext"/></svg></a>
       </div>
     </div>
   </div>
+  <p class="cap">The Unisphere, in the park next to Corona, Queens, where I grew up.</p>
 </header>
 
 <style>
-.now{background:var(--rose);color:var(--on-rose)}
+.now{background:var(--band);color:var(--onband)}
+.now :focus-visible{outline-color:currentColor}
 .ngrid{display:grid;gap:36px 72px}
-@media (min-width:960px){.ngrid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end}}
-.now h2{font-size:20px;font-stretch:110%;letter-spacing:0;margin-bottom:clamp(16px,2.5vw,28px)}
-.lead{font-size:clamp(30px,4.4vw,54px);line-height:1.08;font-weight:750;font-stretch:110%;letter-spacing:-.01em;max-width:21ch;margin:0}
-.cur h3{font-size:16px;font-stretch:105%;margin-bottom:8px}
-.cur p{font-size:clamp(19px,1.9vw,23px);line-height:1.4;font-weight:550;max-width:30ch;margin:0}
-.cur .new{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:14px;font-weight:750;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.cur .new:hover{text-decoration-thickness:3px}
+@media (min-width:960px){.ngrid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}}
+.label{font-size:15px;font-weight:700;margin:0 0 14px}
+.q{font-size:clamp(30px,4.4vw,52px);line-height:1.06;font-weight:800;font-stretch:112%;letter-spacing:-.01em;max-width:18ch;margin:0;text-wrap:balance}
+.now p.body{font-size:clamp(18px,1.6vw,20px);line-height:1.5;max-width:44ch;margin:18px 0 0}
+.now .btn{background:var(--navy);color:var(--steel);margin-top:26px}
+.now .btn:hover{background:#1f3466}
+.also{font-size:15px;margin:18px 0 0;opacity:.85}
+.try h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.try a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding-block:12px;border-top:1.5px solid currentColor;text-decoration:none;font-weight:650;line-height:1.3}
+.try li:last-child a{border-bottom:1.5px solid currentColor}
+.try a span{display:block;font-size:14px;font-weight:500;opacity:.8}
+.try a:hover b{text-decoration:underline;text-underline-offset:4px}
+.try b{font-weight:650}
 </style>
 <section class="now" id="now">
   <div class="wrap ngrid">
     <div>
-      <h2>Now</h2>
-      <p class="lead">Since 2022 I've been home with my two kids. Now I'm back and building again.</p>
+      <p class="label">Now</p>
+      <h2 class="q">What happens when an AI agent goes off script?</h2>
+      <p class="body">At Vaccines.gov, I ran our practice incidents as tabletop games. I've published three <span style="white-space:nowrap">30-minute</span> drills on the first half hour of an AI agent incident. Claude wrote and built them.</p>
+      <p class="body">Bring a few coworkers and half an hour. I'll supply the disaster.</p>
+      <a class="btn" href="drills/">Try an exercise <svg class="ic" aria-hidden="true"><use href="#ar"/></svg></a>
+      <p class="also">I'm also taking BlueDot Impact's AGI Strategy course, through January 2027.</p>
     </div>
-    <div class="cur">
-      <h3>On my mind</h3>
-      <p>What incident response looks like in the brave new world of AI agents.</p>
-      <a class="new" href="drills/">New: AI tabletop exercises <span aria-hidden="true">→</span></a>
+    <div class="try">
+      <h3>Three scenarios</h3>
+      <ul>
+        <li><a href="drills/#clinic"><span><span>Clinic</span><b>The scheduling agent goes off script</b></span><svg class="ic" aria-hidden="true"><use href="#ar"/></svg></a></li>
+        <li><a href="drills/#legal-aid"><span><span>Legal aid</span><b>The assistant emails the wrong people</b></span><svg class="ic" aria-hidden="true"><use href="#ar"/></svg></a></li>
+        <li><a href="drills/#food-pantry"><span><span>Food pantry</span><b>The ordering agent gets stuck in a loop</b></span><svg class="ic" aria-hidden="true"><use href="#ar"/></svg></a></li>
+      </ul>
     </div>
   </div>
 </section>
 
 <style>
-.feature{display:grid;gap:40px 72px;margin-top:clamp(36px,5vw,56px)}
-@media (min-width:960px){.feature{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
-.meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 8px;color:var(--soft);font-size:15px}
-.yr{color:var(--acc);font-weight:700;font-size:15px}
-.ftitle{font-size:clamp(32px,7vw,60px);line-height:1.02;font-stretch:115%;font-weight:800;letter-spacing:-.02em;margin:0 0 20px}
-.feature p{max-width:54ch;margin:0 0 16px}
-.pull{font-size:clamp(22px,2.6vw,30px);line-height:1.25;font-weight:700;font-stretch:106%;color:var(--acc);max-width:22ch!important;margin:24px 0!important}
-.feature .go{color:var(--acc)}
-.also h4{font-size:18px;font-weight:700;margin:0 0 14px}
-.also li{position:relative;padding-left:22px;margin-bottom:16px;max-width:52ch}
-.also li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;background:var(--acc)}
-.also b{font-weight:700}
-.jobs{margin-top:clamp(64px,9vw,96px);display:grid;gap:clamp(36px,5vw,48px)}
-.jobs>li{display:grid;gap:4px 32px}
-@media (min-width:720px){.jobs>li{grid-template-columns:7.5em minmax(0,1fr)}}
-.jobs .org{display:block;color:var(--soft);font-size:15px;margin-bottom:4px}
-.jobs p{max-width:60ch;margin:8px 0 0}
+.feat{display:grid;gap:28px 72px;padding-block:clamp(36px,5vw,56px);border-top:1px solid var(--line)}
+.feat:first-of-type{margin-top:clamp(28px,4vw,44px)}
+@media (min-width:960px){.feat{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 8px;color:var(--soft);font-size:14px}
+.ft{font-size:clamp(34px,6vw,56px);line-height:1.02;font-stretch:115%;font-weight:800;letter-spacing:-.02em;margin:0 0 18px}
+.feat p{max-width:58ch;margin:0 0 14px}
+.pull{font-size:clamp(24px,3vw,34px);line-height:1.2;font-weight:700;font-stretch:106%;color:var(--acc);max-width:20ch!important;margin:22px 0!important;text-wrap:balance}
+.feat .go{color:var(--acc)}
+.figs{display:grid;gap:20px;align-content:start}
+.figs p{margin:0;max-width:24ch;color:var(--soft);font-size:16px;line-height:1.4}
+.figs b{display:block;color:var(--ink);font-size:clamp(40px,5vw,60px);line-height:1;font-weight:800;font-stretch:115%;letter-spacing:-.02em;margin-bottom:6px}
+.pts li{position:relative;padding-left:22px;margin-bottom:16px;max-width:54ch}
+.pts li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--acc)}
+.more{border-top:1px solid var(--line);padding-block:6px 30px}
+.more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--acc)}
+.more ul{display:grid;gap:10px;margin-top:6px}
+.more li{max-width:64ch;padding-left:22px;position:relative}
+.more li::before{content:"";position:absolute;left:2px;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--soft)}
+.sub{margin:clamp(36px,5vw,56px) 0 8px}
+.else li{display:grid;gap:2px 32px;padding-block:16px;border-top:1px solid var(--line)}
+@media (min-width:720px){.else li{grid-template-columns:7em minmax(0,1fr)}}
+.else li:last-child{border-bottom:1px solid var(--line)}
+.else b{display:block;font-weight:700}
+.else p{margin:2px 0 0;max-width:64ch}
+.else a{color:var(--acc);text-underline-offset:3px}
 </style>
 <section id="work">
   <div class="wrap">
     <h2>Selected work</h2>
-    <article class="feature">
+
+    <article class="feat">
       <div>
-        <p class="meta"><span class="yr">2020–22</span><span>Digital Services Expert</span></p>
-        <h3 class="ftitle">U.S. Digital Service</h3>
-        <p>I joined in May 2020 and spent two years on the federal COVID-19 response. On Vaccines.gov and Vacunas.gov, I was tech lead for appointment availability: I modeled the traffic we'd get, ran incident response, and brought pharmacies and states on as data partners.</p>
+        <p class="meta"><span class="yr">2020–22</span><span>U.S. Digital Service, detailed to the CDC</span></p>
+        <h3 class="ft">Vaccines.gov</h3>
+        <p>I helped soft-launch the federal COVID-19 vaccine finder in February 2021 and led the team to its .gov launch ten weeks later. As tech lead for appointment availability, I managed a contractor team and two subcontractor teams.</p>
+        <p>To plan capacity, I predicted traffic from how many people would watch each presidential address, using Nielsen ratings, analytics from other sites and published papers. I also ran the incident response process, including practice incidents run as tabletop games.</p>
         <p class="pull">When the President sent the country to the site, it held.</p>
-        <a class="go" href="https://www.usenix.org/conference/srecon23americas/presentation/quispe">Watch the SREcon talk <span aria-hidden="true">↗</span></a>
+        <a class="go" href="https://www.youtube.com/watch?v=mSZThSjfLLw">Watch the SREcon Americas 2023 plenary I co-presented with Marc Alvidrez and Rick Hawes <svg class="ic" aria-hidden="true"><use href="#ext"/></svg></a>
       </div>
-      <div class="also">
-        <h4>Also at USDS</h4>
-        <ul>
-          <li><b>New Jersey unemployment.</b> Rebuilt the claims interface so people stopped getting locked out and could file from a phone, and got more claims through an overloaded mainframe.</li>
-          <li><b>Medicare.</b> Turned ambulance payment rules into a working code prototype, replicated payee data from a mainframe to the cloud, and explored an open directory of every US health care provider.</li>
-          <li><b>CDC.</b> Helped states publish COVID-19 testing sites in a shared format, and led a town hall teaching jurisdictions how.</li>
-          <li><b>White House Coronavirus Task Force.</b> On call for the software behind its daily COVID-19 reports.</li>
-          <li><b>Inside USDS.</b> Founded the SRE guild, led the diversity, equity and inclusion initiative, and organized two internal hackathons.</li>
-        </ul>
+      <div class="figs">
+        <p><b>10 weeks</b>from soft launch to the .gov launch</p>
+        <p><b>3 teams</b>managed: one contractor team, two subcontractor teams</p>
       </div>
     </article>
-    <ul class="jobs">
-      <li>
-        <div class="yr">2013–19</div>
-        <div>
-          <span class="org">Google · Medium · Facebook</span>
-          <h3>Shipping software people use every day</h3>
-          <p>At Google, shipped Mobile Ads SDK releases for Android, and their developer docs. At Medium, led publisher migrations, including ThinkProgress and 180+ Major League Baseball blogs. At Facebook, built release infrastructure for most of its mobile apps.</p>
-        </div>
-      </li>
-      <li>
-        <div class="yr">2011–13</div>
-        <div>
-          <span class="org">Carnegie Mellon University</span>
-          <h3>ScottyLabs</h3>
-          <p>Founding Director of CMU's student maker group. We pried campus data loose as open APIs, spread the effort to 10 more universities, and started TartanHacks, where a third of the hackers at the very first one were women. Today it's Pittsburgh's largest hackathon, drawing 1,000+ hackers a year.</p>
-        </div>
-      </li>
-      <li>
-        <div class="yr">2012–now</div>
-        <div>
-          <span class="org">Coalition for Queens · USA Computing Olympiad · hackNY</span>
-          <h3>Bringing more people in</h3>
-          <p>Taught Android to low-income adults at Coalition for Queens (now Pursuit), helped the USA Computing Olympiad get more girls into competitive programming, and served on hackNY's board.</p>
-        </div>
-      </li>
+
+    <article class="feat">
+      <div>
+        <p class="meta"><span class="yr">2020–22</span><span>U.S. Digital Service</span></p>
+        <h3 class="ft">Working with states</h3>
+        <p>In spring 2020 I was helping friends and family get through unemployment systems that were buckling under the load. Soon after, I was at USDS working on those same systems.</p>
+        <p>I became USDS's go-to person for working with state and local governments, which were often wary of federal involvement.</p>
+        <p class="pull">Fix something for one person and you can fix it for everyone.</p>
+      </div>
+      <ul class="pts">
+        <li><b>New Jersey unemployment.</b> Each time the claims system came back up, it was flooded with requests and went down again. I built a new claims interface so people stopped getting locked out and could file from a phone, and improved performance so more claims got through. After that, it stayed up.</li>
+        <li><b>Vaccine appointment data.</b> Brought states on as data partners for Vaccines.gov.</li>
+        <li><b>COVID-19 testing sites.</b> Worked with Colorado to get its testing sites into Google results, then led a CDC workshop teaching states, counties, cities, territories and the Indian Health Service to do the same.</li>
+      </ul>
+    </article>
+    <details class="more">
+      <summary>More from my time at USDS</summary>
+      <ul>
+        <li>Turned Medicare's ambulance payment rules into a working code prototype.</li>
+        <li>Was on call for the software behind the White House Coronavirus Task Force's daily reports.</li>
+        <li>Ran a one-hour session that moved a project's whole backlog into GitHub and replaced several recurring meetings with Slack standups.</li>
+        <li>Founded the USDS SRE Guild, and led the agency's diversity, equity and inclusion initiative.</li>
+      </ul>
+    </details>
+
+    <article class="feat">
+      <div>
+        <p class="meta"><span class="yr">2011–13</span><span>Carnegie Mellon · Founding Director, ScottyLabs</span></p>
+        <h3 class="ft">From 2 to 50</h3>
+        <p>The biggest software hackathon on campus before TartanHacks reportedly had 50 hackers, 2 of them women. The first TartanHacks, in February 2012, had 150 hackers, and 50 of them were women.</p>
+        <p>ScottyLabs also pried campus data loose as open APIs, spread that effort to 10 other universities, and raised about $250,000 from sponsors.</p>
+      </div>
+      <div class="figs">
+        <p><b>1,000+</b>hackers at TartanHacks in 2026, by ScottyLabs' count. It calls TartanHacks Pittsburgh's largest hackathon.</p>
+      </div>
+    </article>
+
+    <h3 class="sub">Elsewhere</h3>
+    <ul class="else">
+      <li><span class="yr">2022–now</span><div><b>Independent Technologist</b><p>Technical interviewing for Tech Talent Project, for the CDC Foundation and Medicare, and a Python data-processing prototype for a startup.</p></div></li>
+      <li><span class="yr">2017–19</span><div><b>Facebook</b><p>Built release infrastructure for most of Facebook's mobile apps.</p></div></li>
+      <li><span class="yr">2016–17</span><div><b>Medium</b><p>Tech lead for publisher migrations, including ThinkProgress and 180+ Major League Baseball blogs, often with help from in-house IT teams whose jobs the migrations were replacing.</p></div></li>
+      <li><span class="yr">2015–16</span><div><b>Coalition for Queens (now Pursuit) · New York Code &amp; Design Academy</b><p>Taught Android to low-income adults, then built curriculum as developer-in-residence.</p></div></li>
+      <li><span class="yr">2013–15</span><div><b>Google</b><p>Supported Android developers on the Mobile Ads SDK, and product-managed an Android Studio feature that <a href="https://blog.google/products/admob/new-admob-tools/">Google announced in 2015</a>.</p></div></li>
     </ul>
   </div>
 </section>
 
 <style>
-.about{padding-top:0}
+.talks{padding-top:0}
+.tw{margin-top:clamp(24px,3.5vw,40px)}
+.tw li{border-top:1px solid var(--line)}
+.tw li:last-child{border-bottom:1px solid var(--line)}
+.tw a{display:grid;gap:2px 32px;padding-block:16px;text-decoration:none}
+@media (min-width:720px){.tw a{grid-template-columns:7em minmax(0,1fr) auto;align-items:baseline}}
+.tw .kind{display:block;color:var(--soft);font-size:14px}
+.tw b{font-weight:650;line-height:1.35}
+.tw small{display:block;color:var(--soft);font-size:15px;margin-top:2px}
+.tw .ic{color:var(--acc);align-self:center;display:none}
+@media (min-width:720px){.tw .ic{display:block}}
+.tw a:hover b{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px}
+.tw .vid{display:inline-flex;align-items:center;min-height:44px;padding:0;margin:-10px 0 6px;color:var(--acc);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.tw .vid span{font-size:15px}
+@media (min-width:720px){.tw .vid{margin-left:calc(7em + 32px)}}
+</style>
+<section class="talks" id="talks">
+  <div class="wrap">
+    <h2>Talks and features</h2>
+    <ul class="tw">
+      <li><a href="https://paperprisons.org/news/all/news/tech-bono-dec-18-2025/"><span class="yr">Dec 2025<span class="kind">Feature</span></span><span><b>Tech Bono</b><small>Colleen Chien on building a pro bono culture in tech. I was one of the first people she talked to.</small></span><svg class="ic" aria-hidden="true"><use href="#ext"/></svg></a></li>
+      <li><a href="https://www.usenix.org/conference/srecon23americas/presentation/quispe"><span class="yr">Mar 2023<span class="kind">Talk</span></span><span><b>SRE's Critical Role in the COVID-19 Pandemic Response in Government</b><small>SREcon Americas plenary, co-presented with Marc Alvidrez and Rick Hawes</small></span><svg class="ic" aria-hidden="true"><use href="#ext"/></svg></a><a class="vid" href="https://www.youtube.com/watch?v=mSZThSjfLLw"><span>Watch the video</span></a></li>
+      <li><a href="https://podcasts.apple.com/gb/podcast/amy-quispe-how-a-good-programmer-went-from-cmu-to/id1547667237?i=1000541336022"><span class="yr">Nov 2021<span class="kind">Podcast</span></span><span><b>Scotty Stories</b><small>A 27-minute episode of Carnegie Mellon's podcast about alumni careers</small></span><svg class="ic" aria-hidden="true"><use href="#ext"/></svg></a></li>
+      <li><a href="https://girlgeek.io/speaker/amy-quispe/"><span class="yr">2021<span class="kind">Panel</span></span><span><b>Team U.S. Digital Service: School House Rock Didn't Prepare Us for This</b><small>Girl Geek X Elevate, with three USDS colleagues</small></span><svg class="ic" aria-hidden="true"><use href="#ext"/></svg></a></li>
+      <li><a href="https://medium.com/the-u-s-digital-service/why-we-serve-amy-quispe-9c7b3a0c309c"><span class="yr">Feb 2021<span class="kind">Feature</span></span><span><b>Why We Serve: Amy Quispe</b><small>U.S. Digital Service, on joining when the pandemic hit</small></span><svg class="ic" aria-hidden="true"><use href="#ext"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.about{background:var(--band);color:var(--onband)}
+.about :focus-visible{outline-color:currentColor}
 .agrid{display:grid;gap:24px 64px}
 @media (min-width:880px){.agrid{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}}
-.story p{font-size:clamp(18px,1.8vw,21px);line-height:1.55;max-width:56ch;margin:0 0 20px}
+.story p{font-size:clamp(18px,1.7vw,20px);line-height:1.55;max-width:58ch;margin:0 0 20px}
 .story p:last-child{margin:0}
 </style>
 <section class="about" id="about">
   <div class="wrap agrid">
     <h2>About</h2>
     <div class="story">
-      <p>I've spent my career on systems people depend on, from developer tools at Google and Facebook to federal services at the height of the pandemic. In spring 2020 I was helping friends and family get through unemployment systems that were buckling under the load. Soon after, I was at USDS working on those same systems. That's what keeps me in this work: fix something for one person and you can fix it for everyone.</p>
-      <p>I studied computer science at Carnegie Mellon and earned a Certificate in LGBT Health from Drexel's Dornsife School of Public Health. I also trained in improv at the Upright Citizens Brigade and ran improv workshops for my USDS colleagues.</p>
+      <p>I grew up in Corona, Queens, went to Stuyvesant, and studied computer science at Carnegie Mellon. I got interested in public health before COVID: I started taking courses on epidemics in 2019, and earned a Certificate in LGBT Health from Drexel's Dornsife School of Public Health.</p>
+      <p>In 2022 I took a career break to start my family. Since then I've done contract engineering and technical interviewing, and co-presented a plenary talk at SREcon Americas 2023. I've completed two machine learning courses from DeepLearning.AI and Stanford, plus BlueDot Impact's Future of AI course, and I'm now taking BlueDot's AGI Strategy course.</p>
+      <p>I served on hackNY's board from 2020 to 2023, and was its top fundraiser. I mentored with Code2040 and hackNY for more than a decade, and coached for the USA Computing Olympiad, where my recommendations led to a pipeline for girls to compete in the European Girls' Olympiad in Informatics. Every year I review senior theses for Carnegie Mellon's Meeting of the Minds. I also give talks on negotiation, and I trained in improv at the Upright Citizens Brigade.</p>
     </div>
   </div>
 </section>
 
 <style>
 .contact{padding-bottom:0}
-.contact .intro{font-size:clamp(18px,2vw,22px);line-height:1.45;max-width:40ch;margin:20px 0 0}
+.contact .intro2{font-size:clamp(18px,2vw,22px);line-height:1.45;max-width:44ch;margin:20px 0 0}
 .rows{margin-top:clamp(28px,4vw,44px)}
-.rows a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding-block:clamp(16px,2.4vw,24px);border-bottom:1px solid rgb(255 255 255/.3);text-decoration:none}
-.rows li:first-child a{border-top:1px solid rgb(255 255 255/.3)}
-.rows .l{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px}
-.rows b{font-size:clamp(26px,4vw,42px);font-weight:700;font-stretch:112%;line-height:1.1}
-.rows small{font-size:17px;font-weight:500}
-.rows i{display:inline-block;font-style:normal;font-size:clamp(24px,3vw,34px);color:var(--pink);transition:transform .2s}
-.rows a:hover i,.rows a:focus-visible i{transform:translateX(6px)}
-.rows a:hover small{text-decoration:underline;text-decoration-color:var(--pink)}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding-block:clamp(48px,7vw,80px) 24px;font-size:15px}
+.rows a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding-block:clamp(14px,2vw,20px);border-bottom:1px solid rgb(244 247 250/.28);text-decoration:none}
+.rows li:first-child a{border-top:1px solid rgb(244 247 250/.28)}
+.rows .l{display:flex;flex-direction:column;gap:2px}
+.rows b{font-size:clamp(24px,3.4vw,36px);font-weight:700;font-stretch:112%;line-height:1.1}
+.rows small{font-size:17px;font-weight:500;opacity:.85}
+.rows .ic{width:26px;height:26px;color:var(--gold);transition:transform .2s}
+.rows a:hover .ic,.rows a:focus-visible .ic{transform:translateX(5px)}
+.rows a:hover small{text-decoration:underline;text-decoration-color:var(--gold)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding-block:clamp(44px,7vw,72px) 24px;font-size:15px}
 footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
-footer a:hover{text-decoration:underline;text-decoration-color:var(--pink)}
+footer a:hover{text-decoration:underline;text-decoration-color:var(--gold)}
+footer a.inl{display:inline;min-height:0;text-decoration:underline;text-underline-offset:3px}
 </style>
-<section class="band contact" id="contact">
+<section class="contact dark" id="contact">
   <div class="wrap">
     <h2>Get in touch</h2>
-    <p class="intro">I'm looking for what's next in public-interest tech. If you're working on something in that world, I'd love to hear about it.</p>
+    <p class="intro2">I'm looking for work in AI safety: preparing for and responding to AI incidents, including where AI and pandemic risk meet. If that's your world, I'd love to hear from you.</p>
     <ul class="rows">
-      <li><a href="mailto:quispe.amy@gmail.com"><span class="l"><b>Email</b><small>quispe.amy@gmail.com</small></span><i aria-hidden="true">→</i></a></li>
-      <li><a href="https://www.linkedin.com/in/amyquispe"><span class="l"><b>LinkedIn</b><small>linkedin.com/in/amyquispe</small></span><i aria-hidden="true">↗</i></a></li>
+      <li><a href="mailto:quispe.amy@gmail.com"><span class="l"><b>Email</b><small>quispe.amy@gmail.com</small></span><svg class="ic" aria-hidden="true"><use href="#ar"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/amyquispe"><span class="l"><b>LinkedIn</b><small>linkedin.com/in/amyquispe</small></span><svg class="ic" aria-hidden="true"><use href="#ext"/></svg></a></li>
+      <li><a href="https://bsky.app/profile/amyquispe.bsky.social"><span class="l"><b>Bluesky</b><small>@amyquispe.bsky.social</small></span><svg class="ic" aria-hidden="true"><use href="#ext"/></svg></a></li>
+      <li><a href="https://github.com/amyquispe"><span class="l"><b>GitHub</b><small>github.com/amyquispe</small></span><svg class="ic" aria-hidden="true"><use href="#ext"/></svg></a></li>
     </ul>
     <footer>
-      <span>© 2026 Amy Quispe · Generated with love and automation by Claude</span>
-      <a href="#top">Back to top ↑</a>
+      <span>© 2026 Amy Quispe · New York City · Built with Claude · <a class="inl" href="ai/">How I use AI</a></span>
+      <a href="#top">Back to top&nbsp;<svg class="ic" aria-hidden="true"><use href="#up"/></svg></a>
     </footer>
   </div>
 </section>
