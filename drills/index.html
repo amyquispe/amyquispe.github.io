@@ -12,6 +12,7 @@
 :root{color-scheme:light dark;--blue:#0c1730;--bg:light-dark(#ffffff,#0c1227);--ink:light-dark(#0c1227,#eef1f7);--soft:light-dark(#4a4f68,#a9b0c8);--acc:light-dark(#4f4d8f,#f6c9a2);--line:light-dark(#d9ddea,#2a3050);--pink:#ffd79a;--btn:light-dark(#0c1730,#f6c9a2);--onbtn:light-dark(#ffffff,#0c1227);--notebg:light-dark(#fbe6d3,#2b2752)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 .wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,48px)}
 h2{font-size:clamp(22px,2.6vw,28px);line-height:1.15;font-stretch:112%;font-weight:800;margin:0 0 12px}
@@ -46,6 +47,83 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.02;font-stretch:118%;font-weig
     <p class="for">For small organizations and local government teams that are starting to use AI agents.</p>
   </div>
 </header>
+
+<style>
+#cards{padding-block:clamp(24px,4vw,40px)}
+.cardbar{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding-bottom:22px;margin-bottom:26px;border-bottom:2px solid var(--ink)}
+.cardbar p{margin:0;max-width:62ch}
+.cardbar .back{display:inline-flex;align-items:center;min-height:46px;color:var(--acc);font-weight:700;text-underline-offset:3px}
+.sheet{background:#fff;color:#0c1227;border:1px solid #d9ddea;padding:clamp(16px,3vw,28px);margin:0 0 24px}
+.sheet h2,.sheet h3{color:#0c1730}
+.sheet p{margin:0}
+.sheet .cap{font-size:13px;font-weight:700;color:#4f4d8f;margin:0 0 6px}
+.sheet .at{color:#4f4d8f}
+.cardsheet{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.card{border:1.5px dashed #9aa0b8;padding:18px;display:flex;flex-direction:column;gap:6px}
+.card .big{font-size:40px;font-weight:800;font-stretch:120%;line-height:1;margin:6px 0 2px;color:#0c1730;font-variant-numeric:tabular-nums}
+.card h3{font-size:19px;line-height:1.25;margin:0}
+.cfoot{margin-top:auto!important;padding-top:12px;font-size:12px;color:#4a4f68}
+.cmoves li{display:flex;gap:10px;padding:6px 0;border-top:1px solid #e3e6ef}
+.box{width:15px;height:15px;border:1.5px solid #0c1730;flex:none;margin-top:4px}
+.cdeb{list-style:decimal;padding-left:1.3em}
+.cdeb li{padding:3px 0}
+.tentsheet{display:grid;gap:16px}
+.tent{border:1.5px dashed #9aa0b8;display:grid;grid-template-rows:1fr 1fr;position:relative}
+.tent::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dotted #9aa0b8}
+.half{min-height:150px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center}
+.flip{transform:rotate(180deg)}
+.role{font-size:clamp(26px,4vw,34px);font-weight:800;font-stretch:115%;line-height:1.1;color:#0c1730}
+.howto{margin:8px 0 14px!important;max-width:70ch}
+.read{background:#f4f7fa;padding:10px 12px;margin:0 0 6px!important}
+.flist li{padding:10px 0;border-top:1px solid #e3e6ef}
+.flist p{margin:0 0 4px}
+.fnote{background:#fbe6d3;padding:6px 9px;font-size:15px}
+.cred{font-size:12px;color:#4a4f68;margin-top:14px!important}
+.logsheet table{width:100%;border-collapse:collapse;margin-top:10px}
+.logsheet th{text-align:left;font-size:13px;padding:6px;border-bottom:2px solid #0c1730}
+.logsheet th:first-child{width:16%}
+.logsheet th:last-child{width:26%}
+.logsheet td{height:36px;border-bottom:1px solid #c9cddc}
+.cap2{font-weight:700;margin:22px 0 0!important}
+.lines span{display:block;height:36px;border-bottom:1px solid #c9cddc}
+@media print{
+  @page{margin:10mm}
+  body.cardsview{background:#fff;color:#0c1227;font-size:10pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.cardsview>header,body.cardsview>footer,body.cardsview .cardbar{display:none!important}
+  body.cardsview #cards{padding:0;max-width:none}
+  body.cardsview .sheet{border:0;padding:0;margin:0;break-after:page}
+  body.cardsview .sheet:last-child{break-after:auto}
+  body.cardsview .sheet .cap{font-size:9pt;margin-bottom:1mm}
+  body.cardsview .sheet h2{font-size:16pt;margin:0 0 1.5mm}
+  body.cardsview .howto{margin:1mm 0 3mm!important}
+  body.cardsview .read{padding:2mm 3mm;margin-bottom:1mm!important}
+  body.cardsview .flist li{padding:2mm 0;break-inside:avoid}
+  body.cardsview .flist p{margin:0 0 .8mm}
+  body.cardsview .fnote{font-size:9.5pt;padding:1.2mm 2.5mm}
+  body.cardsview .cred{margin-top:3mm!important;font-size:8.5pt}
+  body.cardsview .cardsheet{grid-template-columns:90mm 90mm;grid-auto-rows:124mm;gap:6mm;justify-content:center}
+  body.cardsview .card{padding:6mm;gap:1.5mm;line-height:1.38;break-inside:avoid}
+  body.cardsview .card .big{font-size:28pt}
+  body.cardsview .card h3{font-size:14pt}
+  body.cardsview .icard .ibody,body.cardsview .icard .q{font-size:11.5pt}
+  body.cardsview .cmoves,body.cardsview .cdeb{font-size:9.5pt}
+  body.cardsview .cmoves li{padding:1.2mm 0}
+  body.cardsview .cdeb li{padding:.8mm 0}
+  body.cardsview .cfoot{font-size:8.5pt;padding-top:2mm}
+  body.cardsview .tentsheet{grid-template-rows:122mm 122mm;gap:8mm}
+  body.cardsview .half{min-height:0;padding:8mm}
+  body.cardsview .half p{font-size:12pt}
+  body.cardsview .half .role{font-size:28pt}
+  body.cardsview .logsheet td,body.cardsview .lines span{height:9.5mm}
+}
+</style>
+<section class="wrap" id="cards" hidden>
+  <div class="cardbar">
+    <p>Print these at 100% on letter or A4 paper. Cut along the dashed lines, and fold each role card in half so it stands up on the table.</p>
+    <div class="ctrl"><button class="primary" id="printBtn" type="button">Print the cards</button><a class="back" id="backLink" href="#clinic">Back to the drill</a></div>
+  </div>
+  <div id="sheets"></div>
+</section>
 
 <style>
 main{padding-block:clamp(28px,4vw,48px)}
@@ -104,6 +182,8 @@ main{padding-block:clamp(28px,4vw,48px)}
   .steps a{color:var(--acc);font-weight:650;text-underline-offset:3px}
   .moves input:checked+span{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--acc)}
   .count{color:var(--soft);font-size:15px;margin:10px 0 0}
+  .printlink{margin:14px 0 0;font-size:15px}
+  .printlink a{color:var(--acc);font-weight:650;text-underline-offset:3px}
   </style>
   <div class="side">
     <section class="origin">
@@ -119,6 +199,7 @@ main{padding-block:clamp(28px,4vw,48px)}
         <li>Reveal an inject about every five minutes, or sooner if the team is ahead of the story.</li>
         <li>At 30 minutes, stop the clock and run the debrief.</li>
       </ol>
+      <p class="printlink">Running it around a table? <a id="cardsLink" href="#clinic-cards">Print the cards</a>: a facilitator sheet, inject cards, role cards and a scribe's log.</p>
     </section>
     <section>
       <h2>Roles</h2>
@@ -204,17 +285,24 @@ footer a,.runone a{color:var(--acc);text-underline-offset:3px}
   const byId = id => SC.find(s => s.id === id) || SC[0];
   let st = {sc:"clinic", runs:{}};
   SC.forEach(s => st.runs[s.id] = fresh());
-  let iv = null, armed = false, notes = false;
+  let iv = null, armed = false, notes = false, cards = false;
   const cur = () => byId(st.sc);
   const run = () => st.runs[st.sc];
-  const parse = h => { const m = /^(.+?)(-notes)?$/.exec(h || ""); return m ? {id: m[1], notes: !!m[2]} : {id: "", notes: false}; };
+  const parse = h => { const m = /^(.+?)(-notes|-cards)?$/.exec(h || ""); return m ? {id: m[1], notes: m[2] === "-notes", cards: m[2] === "-cards"} : {id: "", notes: false, cards: false}; };
 
   function renderHead() {
     const s = cur();
-    $("tabs").innerHTML = SC.map(x => '<a href="#' + x.id + (notes ? '-notes' : '') + '"' + (x.id === s.id ? ' aria-current="true"' : '') + '>' + x.tab + '</a>').join("");
+    const suf = notes ? "-notes" : cards ? "-cards" : "";
+    $("tabs").innerHTML = SC.map(x => '<a href="#' + x.id + suf + '"' + (x.id === s.id ? ' aria-current="true"' : '') + '>' + x.tab + '</a>').join("");
     $("fac").hidden = !notes;
     $("facLink").href = "#" + s.id + "-notes";
+    $("cardsLink").href = "#" + s.id + "-cards";
     $("teamLink").href = "#" + s.id;
+    $("backLink").href = "#" + s.id;
+    document.querySelector("main").hidden = cards;
+    $("debrief").hidden = cards;
+    $("cards").hidden = !cards;
+    document.body.classList.toggle("cardsview", cards);
     $("title").textContent = s.title;
     $("sub").textContent = s.sub;
     $("setup").innerHTML = s.setup;
@@ -256,7 +344,26 @@ footer a,.runone a{color:var(--acc);text-underline-offset:3px}
     $("count").textContent = r.done.length + " of " + MOVES.length + " moves made";
   }
 
-  function renderAll() { renderHead(); renderInjects(); renderMoves(); renderClock(); }
+  function renderCards() {
+    const box = $("sheets");
+    if (!cards) { box.innerHTML = ""; return; }
+    const s = cur(), n = s.inj.length;
+    const t = x => "T+" + String(x.at).padStart(2, "0");
+    const roles = [...document.querySelectorAll(".roles li")].map(li => [li.querySelector("b").textContent, li.lastChild.textContent]);
+    const foot = `<p class="cfoot">${s.tab} drill · amyquispe.com/drills</p>`;
+    const card = (cls, cap, body) => `<div class="card ${cls}"><p class="cap">${s.tab} · ${cap}</p>${body}${foot}</div>`;
+    const inj = s.inj.map((x, i) => card("icard", `Inject ${i + 1} of ${n}`, `<p class="big">${t(x)}</p><h3>${x.title}</h3><p class="ibody">${x.body}</p><p class="q">${x.q}</p>`));
+    const moves = card("mcard", "For the scribe", `<h3>The moves</h3><ul class="cmoves">${MOVES.map(m => `<li><span class="box"></span><span><b>${m[0]}.</b> ${m[1]}</span></li>`).join("")}</ul>`);
+    const deb = card("dcard", "At 30:00", `<h3>Debrief</h3><ol class="cdeb">${s.debrief.map(q => `<li>${q}</li>`).join("")}</ol>`);
+    const half = (r, flip) => `<div class="half${flip ? " flip" : ""}"><p class="role">${r[0]}</p><p>${r[1]}</p></div>`;
+    const tents = roles.map(r => `<div class="tent">${half(r, true)}${half(r, false)}</div>`);
+    const sheet = (cls, items) => `<div class="sheet ${cls}">${items.join("")}</div>`;
+    const fac = `<div class="sheet fsheet"><p class="cap">Facilitator sheet · ${s.tab} · Keep this one to yourself</p><h2>${s.title}</h2><p class="howto">Read the setup aloud and start a 30-minute clock. Hand the team an inject card about every five minutes, or sooner if they're ahead of the story. At 30:00, run the debrief.</p><p class="read"><b>Read aloud.</b> ${s.setup}</p><ol class="flist">${s.inj.map(x => `<li><p><span class="at">${t(x)}</span><b>${x.title}</b></p><p>${x.body}</p><p class="q">${x.q}</p><p class="fnote"><b>Facilitator note.</b> ${x.note}</p></li>`).join("")}</ol><p class="cred">Claude wrote and built these drills. The organizations, people and numbers are fictional. amyquispe.com/drills</p></div>`;
+    const log = `<div class="sheet logsheet"><p class="cap">Scribe's log · ${s.tab}</p><h2>What happened, and when</h2><table><thead><tr><th>Time</th><th>What happened</th><th>Who decided</th></tr></thead><tbody>${"<tr><td></td><td></td><td></td></tr>".repeat(12)}</tbody></table><p class="cap2">The one thing we'll change before the next drill</p><div class="lines"><span></span><span></span><span></span></div></div>`;
+    box.innerHTML = fac + sheet("cardsheet", inj.slice(0, 4)) + sheet("cardsheet", [...inj.slice(4), moves, deb]) + sheet("tentsheet", tents.slice(0, 2)) + sheet("tentsheet", tents.slice(2)) + log;
+  }
+
+  function renderAll() { renderHead(); renderInjects(); renderMoves(); renderClock(); renderCards(); }
 
   function tick() { run().t++; renderClock(); }
   function setRun(on) {
@@ -268,7 +375,9 @@ footer a,.runone a{color:var(--acc);text-underline-offset:3px}
 
   function show(h) {
     const p = parse(h);
+    const was = cards;
     notes = p.notes;
+    cards = p.cards;
     const next = byId(p.id).id;
     if (next !== st.sc) {
       run().run = false;
@@ -279,9 +388,11 @@ footer a,.runone a{color:var(--acc);text-underline-offset:3px}
     }
     renderAll();
     setRun(run().run);
+    if (cards !== was) scrollTo(0, 0);
   }
 
   $("go").addEventListener("click", () => setRun(!run().run));
+  $("printBtn").addEventListener("click", () => print());
   $("next").addEventListener("click", () => {
     const r = run(), inj = cur().inj;
     if (r.rev < inj.length) {
@@ -331,6 +442,7 @@ footer a,.runone a{color:var(--acc);text-underline-offset:3px}
     }
     const p = parse(location.hash.slice(1));
     notes = p.notes;
+    cards = p.cards;
     const h = p.id;
     if (SC.some(s => s.id === h) && h !== st.sc) {
       SC.forEach(s => { if (s.id !== h) st.runs[s.id].run = false; });
