@@ -6,6 +6,16 @@
 <title>AI tabletop exercises</title>
 <meta name="description" content="Three 30-minute drills on the first half hour of an AI agent incident, set in a clinic, a legal aid office and a food pantry. Claude wrote and built them.">
 <link rel="canonical" href="https://amyquispe.com/drills/">
+<meta property="og:title" content="AI tabletop exercises">
+<meta property="og:description" content="Three 30-minute drills on the first half hour of an AI agent incident, set in a clinic, a legal aid office and a food pantry. Claude wrote and built them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amyquispe.com/drills/">
+<meta property="og:image" content="https://amyquispe.com/images/og-drills.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="What happens when an AI agent goes off script? Three 30-minute drills: clinic, legal aid, food pantry. Claude wrote and built them.">
+<meta property="og:site_name" content="Amy Quispe">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -122,6 +132,7 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.02;font-stretch:118%;font-weig
   body.cardsview .logsheet td,body.cardsview .lines span{height:9.5mm}
 }
 </style>
+<main id="main">
 <section class="wrap" id="cards" hidden>
   <div class="cardbar">
     <p>Print these at 100% on letter or A4 paper. Cut along the dashed lines, and fold each role card in half so it stands up on the table.</p>
@@ -131,7 +142,7 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.02;font-stretch:118%;font-weig
 </section>
 
 <style>
-main{padding-block:clamp(28px,4vw,48px)}
+#drill{padding-block:clamp(28px,4vw,48px)}
 .grid{display:grid;gap:44px 56px}
 @media (min-width:940px){.grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}}
 .setup{font-size:clamp(17px,1.6vw,19px);max-width:60ch;margin:0 0 24px}
@@ -157,7 +168,7 @@ main{padding-block:clamp(28px,4vw,48px)}
 .fac{background:var(--pink);color:#0c1227;padding:12px 16px;font-weight:600;margin:0 0 22px;line-height:1.45}
 .fac a{color:inherit;font-weight:700;text-underline-offset:3px}
 </style>
-<main class="wrap grid">
+<div class="wrap grid" id="drill">
   <div>
     <p class="fac" id="fac" hidden>Facilitator's copy: every inject and note is showing. Keep this screen to yourself, and run <a id="teamLink" href="#clinic">the team's copy</a> on the shared screen.</p>
     <h2>The setup</h2>
@@ -221,7 +232,7 @@ main{padding-block:clamp(28px,4vw,48px)}
       <p class="count" id="count">0 of 6 moves made</p>
     </section>
   </div>
-</main>
+</div>
 
 <style>
 .debrief{border-top:2px solid var(--ink);padding-block:clamp(36px,5vw,56px)}
@@ -254,6 +265,7 @@ footer a,.runone a{color:var(--acc);text-underline-offset:3px}
   </div>
   <p class="runone">Want to run a drill with your team? Email me at <a href="mailto:quispe.amy@gmail.com">quispe.amy@gmail.com</a>, or find me on <a href="https://www.linkedin.com/in/amyquispe">LinkedIn</a>.</p>
 </section>
+</main>
 <footer class="wrap">Claude wrote and built these drills (<a href="../ai/">how I use AI</a>). The organizations, people and numbers are fictional.</footer>
 
 <script>
@@ -323,7 +335,7 @@ footer a,.runone a{color:var(--acc);text-underline-offset:3px}
     $("cardsLink").href = "#" + s.id + "-cards";
     $("teamLink").href = "#" + s.id;
     $("backLink").href = "#" + s.id;
-    document.querySelector("main").hidden = cards;
+    $("drill").hidden = cards;
     $("debrief").hidden = cards;
     $("cards").hidden = !cards;
     document.body.classList.toggle("cardsview", cards);
